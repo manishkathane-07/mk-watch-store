@@ -1,0 +1,19 @@
+{
+  "name": "MK Horology India — Luxury Watches",
+  "short_name": "MK Watches",
+  "description": "Shop luxury automatic chronographs, skeleton timepieces, dive watches, GMTs, and gold dress watches across India with insured pan-India delivery.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#D4AF6A",
+  "orientation": "portrait-primary",
+  "categories": ["shopping", "lifestyle", "luxury"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
