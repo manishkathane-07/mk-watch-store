@@ -34,6 +34,9 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -42,7 +45,22 @@ body {
               var(--bg-obsidian);
   color: var(--ivory);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+  width: 100%;
+}
+
+img, video, canvas {
+  max-width: 100%;
+}
+
+/* Prevent horizontal scrollbar clutter in touch pill strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {
@@ -550,4 +568,41 @@ body {
 @media print {
   header, footer, #cookie-banner, #cart-drawer, .no-print { display: none !important; }
   body { background: #fff !important; color: #111 !important; }
+}
+
+/* =====================================================================
+   Mobile Polish (320px – 640px)
+   ===================================================================== */
+@media (max-width: 639px) {
+  .btn-gold, .btn-outline-gold {
+    padding: 0.8rem 1.25rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.07em;
+  }
+  .mk-input, .mk-select, .mk-textarea {
+    font-size: 16px; /* Prevents iOS auto-zoom on input focus */
+  }
+  .editorial-prose {
+    font-size: 0.96rem;
+    line-height: 1.75;
+  }
+  .editorial-prose .lead {
+    font-size: 1.05rem;
+  }
+  .editorial-prose h2 {
+    font-size: 1.65rem;
+    margin-top: 2rem;
+  }
+  .editorial-prose blockquote {
+    padding: 1.1rem 1.25rem;
+    font-size: 1.22rem;
+  }
+  .editorial-prose th, .editorial-prose td {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.82rem;
+  }
+  .watch-card-actions {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

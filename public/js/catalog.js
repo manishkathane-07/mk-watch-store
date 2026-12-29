@@ -40,17 +40,17 @@
           <button type="button" ${Number(p.stock) === 0 ? 'disabled' : ''} onclick="MK.addToCart(${p.id}, 1)" class="btn-gold w-full !py-2.5">${Number(p.stock) === 0 ? 'Out of Stock' : 'Add to Vault Bag'}</button>
         </div>
       </div>
-      <div class="p-5 flex-1 flex flex-col">
-        <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-gold/90">
-          <span>${MK.esc(p.category)}</span>
-          <span class="text-muted">${MK.esc(p.case_diameter)}</span>
+      <div class="p-4 sm:p-5 flex-1 flex flex-col">
+        <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-gold/90">
+          <span class="truncate">${MK.esc(p.category)}</span>
+          <span class="text-muted shrink-0">${MK.esc(p.case_diameter)}</span>
         </div>
-        <a href="/watches/${MK.esc(p.slug)}" class="font-display text-2xl text-ivory hover:text-gold-light mt-1.5 leading-tight">${MK.esc(p.name)}</a>
+        <a href="/watches/${MK.esc(p.slug)}" class="font-display text-[1.4rem] sm:text-2xl text-ivory hover:text-gold-light mt-1.5 leading-tight">${MK.esc(p.name)}</a>
         <p class="text-xs text-pewter mt-1 line-clamp-1">${MK.esc(p.subtitle)}</p>
-        <div class="mt-auto pt-4 flex items-center justify-between border-t border-white/5">
+        <div class="mt-auto pt-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-2 border-t border-white/5">
           <div class="flex items-baseline gap-2">
-            <span class="font-mono-num text-lg text-gold-light font-medium">${MK.money(p.price)}</span>
-            ${p.compare_price ? `<span class="font-mono-num text-xs text-muted line-through">${MK.money(p.compare_price)}</span>` : ''}
+            <span class="font-mono-num text-base sm:text-lg text-gold-light font-medium">${MK.money(p.price)}</span>
+            ${p.compare_price ? `<span class="font-mono-num text-[11px] sm:text-xs text-muted line-through">${MK.money(p.compare_price)}</span>` : ''}
           </div>
           <div class="flex items-center gap-1.5 text-xs text-pewter">${renderStarsMini(p.rating)}<span class="font-mono-num">(${Number(p.review_count || 0)})</span></div>
         </div>

@@ -337,10 +337,10 @@
       try {
         const { product } = await MK.api(`/api/products/${encodeURIComponent(slug)}`);
         body.innerHTML = `
-          <div class="bg-[#0b0b0e] aspect-square md:aspect-auto flex items-center justify-center overflow-hidden">
+          <div class="bg-[#0b0b0e] aspect-[4/3] md:aspect-auto flex items-center justify-center overflow-hidden">
             <img src="${MK.esc(product.image)}" alt="${MK.esc(product.name)}" class="w-full h-full object-cover">
           </div>
-          <div class="p-7 flex flex-col justify-between gap-5">
+          <div class="p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5">
             <div>
               <p class="text-[11px] uppercase tracking-[0.22em] text-gold-light">${MK.esc(product.collection)}</p>
               <h3 class="font-display text-3xl text-ivory mt-1">${MK.esc(product.name)}</h3>

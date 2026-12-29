@@ -51,7 +51,7 @@ function renderAdminPage(req) {
       </div>
 
       <!-- Tabs -->
-      <div class="flex flex-wrap gap-2 mb-8 border-b border-white/10 pb-3" role="tablist">
+      <div class="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 mb-8 border-b border-white/10 pb-3" role="tablist">
         ${[
           ['overview', 'Overview'],
           ['products', 'Products'],
@@ -62,7 +62,7 @@ function renderAdminPage(req) {
         ]
           .map(
             ([id, label], i) => `
-          <button type="button" data-admin-tab="${id}" class="px-4 py-2 text-xs uppercase tracking-[0.16em] rounded-sm border transition-colors ${i === 0 ? 'bg-gold text-[#0b0a08] border-gold font-semibold' : 'border-white/10 text-pewter hover:text-ivory hover:border-gold/40'}">${label}</button>`
+          <button type="button" data-admin-tab="${id}" class="shrink-0 px-4 py-2 text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em] rounded-sm border transition-colors ${i === 0 ? 'bg-gold text-[#0b0a08] border-gold font-semibold' : 'border-white/10 text-pewter hover:text-ivory hover:border-gold/40'}">${label}</button>`
           )
           .join('')}
       </div>

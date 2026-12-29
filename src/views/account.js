@@ -143,9 +143,9 @@ function renderCheckoutPage(req) {
         <div class="luxury-card p-6 sm:p-8 sticky top-28 space-y-5">
           <h2 class="font-display text-2xl text-ivory border-b border-white/10 pb-3">Order Summary</h2>
           <div id="checkout-items" class="space-y-3 max-h-80 overflow-y-auto"></div>
-          <div class="flex gap-2 pt-3 border-t border-white/10">
+          <div class="flex flex-col sm:flex-row gap-2 pt-3 border-t border-white/10">
             <input id="checkout-coupon-input" placeholder="Coupon (MK10, LUXURY15, WELCOME5000)" class="mk-input text-xs">
-            <button type="button" id="apply-coupon-btn" class="btn-outline-gold !py-2 !px-4 shrink-0">Apply</button>
+            <button type="button" id="apply-coupon-btn" class="btn-outline-gold !py-2.5 sm:!py-2 !px-4 shrink-0">Apply</button>
           </div>
           <div id="checkout-totals" class="space-y-2 text-sm pt-3 border-t border-white/10"></div>
         </div>

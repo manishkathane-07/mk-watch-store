@@ -30,39 +30,50 @@ function renderHomePage(req, { featuredProducts, latestBlogs, stats }) {
 
   const content = `
   <!-- HERO SECTION -->
-  <section class="relative min-h-[86vh] flex items-center overflow-hidden bg-obsidian border-b border-gold/15">
-    <img src="/images/hero-watch.jpg" alt="MK Imperial Fluted Noir luxury mechanical chronograph watch on dark basalt stone" class="absolute inset-0 w-full h-full object-cover object-right opacity-90 scale-[1.01]">
-    <div class="absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/88 to-transparent"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/45"></div>
+  <section class="relative w-full lg:min-h-[86vh] flex flex-col lg:flex-row lg:items-center overflow-hidden bg-obsidian border-b border-gold/15">
+    <!-- Desktop full-bleed cinematic watch backdrop -->
+    <img src="/images/hero-watch.jpg" alt="MK Imperial Fluted Noir luxury mechanical chronograph watch on dark basalt stone" class="hidden lg:block absolute inset-0 w-full h-full object-cover object-right opacity-90 scale-[1.01]">
+    <div class="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/88 to-transparent"></div>
+    <div class="hidden lg:block absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/45"></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+    <!-- Mobile clean top hero showcase frame (zero text overlap over bezel/crowns) -->
+    <div class="relative lg:hidden w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-[#0c0c0f]">
+      <img src="/images/hero-watch.jpg" alt="MK Imperial Fluted Noir luxury mechanical chronograph watch on dark basalt stone" class="w-full h-full object-cover object-[78%_50%]">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/15 to-[#09090B]/30"></div>
+      <div class="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/35 bg-obsidian/80 backdrop-blur-md text-[10px] uppercase tracking-[0.2em] text-gold-light">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold gold-dot-pulse"></span>
+        Mumbai · 2026 Release
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10 sm:pt-8 sm:pb-14 lg:py-20 w-full">
       <div class="max-w-2xl">
-        <div class="hero-enter inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-gold/30 bg-obsidian/70 backdrop-blur-md text-[11px] uppercase tracking-[0.24em] text-gold-light mb-7">
+        <div class="hidden lg:inline-flex hero-enter items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-gold/30 bg-obsidian/70 backdrop-blur-md text-[11px] uppercase tracking-[0.24em] text-gold-light mb-7">
           <span class="w-1.5 h-1.5 rounded-full bg-gold gold-dot-pulse"></span>
           Mumbai Collection · 2026 Release
         </div>
-        <h1 class="hero-enter hero-enter-delay-1 font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.04] font-medium text-ivory tracking-tight">
+        <h1 class="hero-enter hero-enter-delay-1 font-display text-[2.65rem] sm:text-6xl lg:text-7xl leading-[1.06] font-medium text-ivory tracking-tight">
           Time, Sculpted in <span class="text-gold-gradient italic">Obsidian &amp; Gold</span>
         </h1>
-        <p class="hero-enter hero-enter-delay-2 text-base sm:text-lg text-[#cfcac0] leading-relaxed mt-6 max-w-xl font-light">
+        <p class="hero-enter hero-enter-delay-2 text-sm sm:text-lg text-[#cfcac0] leading-relaxed mt-4 sm:mt-6 max-w-xl font-light">
           Discover Swiss-inspired automatic chronographs, 300m ceramic dive instruments, and hand-regulated dress watches crafted to outlast generations.
         </p>
-        <div class="hero-enter hero-enter-delay-3 flex flex-wrap items-center gap-4 mt-10">
-          <a href="/watches" class="btn-gold">Explore Collection</a>
-          <a href="/watches/mk-imperial-fluted-obsidian" class="btn-outline-gold">View Flagship Piece</a>
+        <div class="hero-enter hero-enter-delay-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 mt-7 sm:mt-10">
+          <a href="/watches" class="btn-gold w-full sm:w-auto">Explore Collection</a>
+          <a href="/watches/mk-imperial-fluted-obsidian" class="btn-outline-gold w-full sm:w-auto">View Flagship Piece</a>
         </div>
-        <div class="hero-enter hero-enter-delay-3 grid grid-cols-3 gap-6 max-w-md mt-14 pt-8 border-t border-white/10">
+        <div class="hero-enter hero-enter-delay-3 grid grid-cols-3 gap-3 sm:gap-6 max-w-md mt-9 sm:mt-14 pt-6 sm:pt-8 border-t border-white/10">
           <div>
-            <p class="font-display text-3xl text-gold-light" data-count="28" data-suffix="+">28+</p>
-            <p class="text-[11px] uppercase tracking-[0.16em] text-pewter mt-1">Years Heritage</p>
+            <p class="font-display text-2xl sm:text-3xl text-gold-light" data-count="28" data-suffix="+">28+</p>
+            <p class="text-[9.5px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-pewter mt-1 leading-tight">Years Heritage</p>
           </div>
           <div>
-            <p class="font-display text-3xl text-gold-light" data-count="70" data-suffix="h">70h</p>
-            <p class="text-[11px] uppercase tracking-[0.16em] text-pewter mt-1">Power Reserve</p>
+            <p class="font-display text-2xl sm:text-3xl text-gold-light" data-count="70" data-suffix="h">70h</p>
+            <p class="text-[9.5px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-pewter mt-1 leading-tight">Power Reserve</p>
           </div>
           <div>
-            <p class="font-display text-3xl text-gold-light" data-count="5" data-suffix=" Yr">5 Yr</p>
-            <p class="text-[11px] uppercase tracking-[0.16em] text-pewter mt-1">Global Warranty</p>
+            <p class="font-display text-2xl sm:text-3xl text-gold-light" data-count="5" data-suffix=" Yr">5 Yr</p>
+            <p class="text-[9.5px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-pewter mt-1 leading-tight">Global Warranty</p>
           </div>
         </div>
       </div>
@@ -70,7 +81,7 @@ function renderHomePage(req, { featuredProducts, latestBlogs, stats }) {
   </section>
 
   <!-- LUXURY MARQUEE TICKER -->
-  <div class="border-b border-white/5 bg-[#0c0c10] py-3.5 overflow-hidden select-none">
+  <div class="w-full border-b border-white/5 bg-[#0c0c10] py-3 sm:py-3.5 overflow-hidden select-none">
     <div class="marquee-track text-[11px] uppercase tracking-[0.26em] text-pewter">
       ${Array(2)
         .fill(
@@ -88,16 +99,16 @@ function renderHomePage(req, { featuredProducts, latestBlogs, stats }) {
   </div>
 
   <!-- CURATED CATEGORIES -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-8 sm:mb-12 reveal">
       <div>
         <p class="text-[11px] uppercase tracking-[0.24em] text-gold-light">Curated Families</p>
-        <h2 class="font-display text-4xl sm:text-5xl text-ivory mt-2">Explore by Silhouette</h2>
+        <h2 class="font-display text-3xl sm:text-5xl text-ivory mt-2">Explore by Silhouette</h2>
       </div>
       <a href="/watches" class="text-xs uppercase tracking-[0.18em] text-gold-light hover:underline">View All ${stats.productCount} Timepieces →</a>
     </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
       ${categories
         .map(
           (c, i) => `
@@ -297,12 +308,12 @@ function renderCatalogPage(req, { products, facets, filters }) {
           </select>
         </div>
       </form>
-      <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-4 border-t border-white/5 text-xs">
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="window.MKCatalog.setCategory('All')" class="px-3 py-1 rounded-full border border-white/15 hover:border-gold/50 text-pewter hover:text-ivory transition-colors">All</button>
-          ${facets.categories.map((c) => `<button type="button" onclick="window.MKCatalog.setCategory('${esc(c)}')" class="px-3 py-1 rounded-full border ${filters.category === c ? 'border-gold text-gold-light bg-gold/10' : 'border-white/15 text-pewter hover:border-gold/50 hover:text-ivory'} transition-colors">${esc(c)}</button>`).join('')}
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-4 pt-4 border-t border-white/5 text-xs">
+        <div class="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1 sm:pb-0">
+          <button type="button" onclick="window.MKCatalog.setCategory('All')" class="shrink-0 px-3 py-1.5 rounded-full border border-white/15 hover:border-gold/50 text-pewter hover:text-ivory transition-colors">All</button>
+          ${facets.categories.map((c) => `<button type="button" onclick="window.MKCatalog.setCategory('${esc(c)}')" class="shrink-0 px-3 py-1.5 rounded-full border ${filters.category === c ? 'border-gold text-gold-light bg-gold/10' : 'border-white/15 text-pewter hover:border-gold/50 hover:text-ivory'} transition-colors">${esc(c)}</button>`).join('')}
         </div>
-        <button type="button" onclick="window.MKCatalog.reset()" class="text-gold-light uppercase tracking-[0.14em] hover:underline">Reset Filters</button>
+        <button type="button" onclick="window.MKCatalog.reset()" class="text-gold-light uppercase tracking-[0.14em] hover:underline self-start sm:self-auto shrink-0">Reset Filters</button>
       </div>
     </div>
 
@@ -425,20 +436,23 @@ function renderProductDetailPage(req, { product, reviews, related }) {
         </div>
 
         <div class="mt-6 flex flex-col sm:flex-row gap-3">
-          <div class="inline-flex items-center border border-white/15 rounded-sm bg-white/[0.02]">
-            <button type="button" onclick="const el=document.getElementById('pdp-qty'); el.value=Math.max(1,Number(el.value)-1)" class="px-4 py-3 text-pewter hover:text-white" aria-label="Decrease quantity">−</button>
-            <input id="pdp-qty" type="number" min="1" max="${Math.max(1, Number(product.stock))}" value="1" class="w-12 text-center bg-transparent text-ivory font-mono-num focus:outline-none" aria-label="Quantity">
-            <button type="button" onclick="const el=document.getElementById('pdp-qty'); el.value=Math.min(${Math.max(1, Number(product.stock))},Number(el.value)+1)" class="px-4 py-3 text-pewter hover:text-white" aria-label="Increase quantity">+</button>
+          <div class="flex items-stretch gap-3 sm:contents">
+            <div class="inline-flex items-center border border-white/15 rounded-sm bg-white/[0.02] shrink-0">
+              <button type="button" onclick="const el=document.getElementById('pdp-qty'); el.value=Math.max(1,Number(el.value)-1)" class="px-4 py-3 text-pewter hover:text-white" aria-label="Decrease quantity">−</button>
+              <input id="pdp-qty" type="number" min="1" max="${Math.max(1, Number(product.stock))}" value="1" class="w-12 text-center bg-transparent text-ivory font-mono-num focus:outline-none" aria-label="Quantity">
+              <button type="button" onclick="const el=document.getElementById('pdp-qty'); el.value=Math.min(${Math.max(1, Number(product.stock))},Number(el.value)+1)" class="px-4 py-3 text-pewter hover:text-white" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" ${Number(product.stock) === 0 ? 'disabled' : ''} onclick="MK.addToCart(${product.id}, Number(document.getElementById('pdp-qty').value || 1))" class="btn-gold flex-1 !py-3.5">
+              ${Number(product.stock) === 0 ? 'Sold Out' : 'Add to Vault Bag'}
+            </button>
           </div>
-          <button type="button" ${Number(product.stock) === 0 ? 'disabled' : ''} onclick="MK.addToCart(${product.id}, Number(document.getElementById('pdp-qty').value || 1))" class="btn-gold flex-1 !py-3.5">
-            ${Number(product.stock) === 0 ? 'Sold Out' : 'Add to Vault Bag'}
-          </button>
-          <button type="button" data-wishlist-btn="${product.id}" onclick="MK.toggleWishlist(${product.id})" class="btn-outline-gold !px-4" aria-label="Toggle wishlist" aria-pressed="false">
+          <button type="button" data-wishlist-btn="${product.id}" onclick="MK.toggleWishlist(${product.id})" class="btn-outline-gold !px-4 w-full sm:w-auto" aria-label="Toggle wishlist" aria-pressed="false">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.35-9.5-8.5C.8 9.05 2.7 5.5 6.3 5.5c2 0 3.4 1.05 4.2 2.2.8-1.15 2.2-2.2 4.2-2.2 3.6 0 5.5 3.55 3.8 7-2 4.15-9.5 8.5-9.5 8.5z" stroke-linejoin="round"/></svg>
+            <span class="sm:hidden">Save to Wishlist</span>
           </button>
         </div>
 
-        <div class="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/10 text-center text-[11px] text-pewter">
+        <div class="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5 sm:gap-3 mt-7 sm:mt-8 pt-6 border-t border-white/10 text-center text-[11px] text-pewter">
           <div class="p-3 border border-white/5 rounded-sm bg-white/[0.015]"><span class="text-gold-light block font-semibold">Free Shipping</span>Insured over ₹25,000</div>
           <div class="p-3 border border-white/5 rounded-sm bg-white/[0.015]"><span class="text-gold-light block font-semibold">${esc(product.warranty)}</span>India &amp; global</div>
           <div class="p-3 border border-white/5 rounded-sm bg-white/[0.015]"><span class="text-gold-light block font-semibold">30-Day Returns</span>Effortless concierge</div>
@@ -447,9 +461,9 @@ function renderProductDetailPage(req, { product, reviews, related }) {
     </div>
 
     <!-- Technical Specifications -->
-    <section class="mt-20 pt-14 border-t border-white/10">
-      <h2 class="font-display text-3xl sm:text-4xl text-ivory mb-8">Technical Specifications</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <section class="mt-14 sm:mt-20 pt-10 sm:pt-14 border-t border-white/10">
+      <h2 class="font-display text-3xl sm:text-4xl text-ivory mb-6 sm:mb-8">Technical Specifications</h2>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         ${[
           ['Reference / SKU', product.sku],
           ['Case Diameter', product.case_diameter],
@@ -585,10 +599,10 @@ function renderBlogListPage(req, { blogs, activeCategory }) {
       <p class="text-base text-pewter mt-4">In-depth buyer’s guides, movement comparisons, monsoon care rituals, and water-resistance explainers authored by our Indian master watchmakers.</p>
     </div>
 
-    <div class="flex flex-wrap gap-2 mt-8 mb-12 pb-6 border-b border-white/10">
+    <div class="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 mt-8 mb-10 sm:mb-12 pb-4 sm:pb-6 border-b border-white/10">
       ${categories
         .map(
-          (c) => `<a href="${c === 'All' ? '/blog' : `/blog?category=${encodeURIComponent(c)}`}" class="px-4 py-1.5 text-xs uppercase tracking-[0.14em] rounded-full border ${activeCategory === c ? 'border-gold text-gold-light bg-gold/10' : 'border-white/15 text-pewter hover:border-gold/50 hover:text-ivory'} transition-colors">${esc(c)}</a>`
+          (c) => `<a href="${c === 'All' ? '/blog' : `/blog?category=${encodeURIComponent(c)}`}" class="shrink-0 px-4 py-1.5 text-xs uppercase tracking-[0.14em] rounded-full border ${activeCategory === c ? 'border-gold text-gold-light bg-gold/10' : 'border-white/15 text-pewter hover:border-gold/50 hover:text-ivory'} transition-colors">${esc(c)}</a>`
         )
         .join('')}
     </div>

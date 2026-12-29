@@ -3,11 +3,25 @@ const { esc } = require('../utils/helpers');
 const { renderSeoHead } = require('../utils/seo');
 
 function renderLogo(size = 'md') {
-  const iconDim = size === 'lg' ? 46 : size === 'sm' ? 30 : 38;
-  const wordSize = size === 'lg' ? 'text-2xl' : size === 'sm' ? 'text-base' : 'text-lg';
+  const iconClass =
+    size === 'lg'
+      ? 'w-11 h-11'
+      : size === 'sm'
+        ? 'w-7 h-7 sm:w-8 sm:h-8'
+        : 'w-8 h-8 sm:w-[38px] sm:h-[38px]';
+  const wordSize =
+    size === 'lg'
+      ? 'text-xl sm:text-2xl tracking-[0.18em] sm:tracking-[0.26em]'
+      : size === 'sm'
+        ? 'text-sm sm:text-base tracking-[0.14em] sm:tracking-[0.22em]'
+        : 'text-[13px] sm:text-lg tracking-[0.14em] sm:tracking-[0.26em]';
+  const subSize =
+    size === 'sm'
+      ? 'text-[7.5px] sm:text-[8.5px] tracking-[0.18em] sm:tracking-[0.3em]'
+      : 'text-[7.5px] sm:text-[9px] tracking-[0.18em] sm:tracking-[0.34em]';
   return `
-  <span class="inline-flex items-center gap-3 group select-none">
-    <svg width="${iconDim}" height="${iconDim}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform duration-500 group-hover:rotate-[15deg]" aria-hidden="true">
+  <span class="inline-flex items-center gap-2 sm:gap-3 group select-none whitespace-nowrap">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="${iconClass} shrink-0 transition-transform duration-500 group-hover:rotate-[15deg]" aria-hidden="true">
       <defs>
         <linearGradient id="mkEmblemGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#F4E2BC"/>
@@ -25,8 +39,8 @@ function renderLogo(size = 'md') {
       <path d="M39.8 22h2.8v8.8l6.3-8.8h3.4l-7 9.4 7.5 10.6h-3.5l-5.8-8.5-0.9 1.2V42h-2.8V22z" fill="url(#mkEmblemGrad)"/>
     </svg>
     <span class="flex flex-col leading-none">
-      <span class="font-crest ${wordSize} tracking-[0.26em] text-ivory font-semibold">MK <span class="text-gold-gradient font-normal">HOROLOGY</span></span>
-      <span class="text-[9px] tracking-[0.34em] text-[#9b968d] uppercase mt-1">MUMBAI · Est. ${BRAND.founded}</span>
+      <span class="font-crest ${wordSize} text-ivory font-semibold">MK <span class="text-gold-gradient font-normal hidden min-[370px]:inline">HOROLOGY</span></span>
+      <span class="${subSize} text-[#9b968d] uppercase mt-1">Mumbai · Est. ${BRAND.founded}</span>
     </span>
   </span>`;
 }
@@ -107,14 +121,14 @@ function renderLayout({ req, seo = {}, activeNav = '', content = '', pageScript 
   <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Top Announcement Bar -->
-  <div class="bg-[#0e0c09] border-b border-gold/15 text-[11px] tracking-[0.16em] uppercase text-center py-2 px-4 text-pewter">
-    Complimentary insured pan-India shipping above ₹25,000 · Use code <strong class="text-gold-light font-semibold">MK10</strong> for 10% off your first timepiece
+  <div class="w-full bg-[#0e0c09] border-b border-gold/15 text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.16em] uppercase text-center py-2 px-3 text-pewter leading-snug">
+    <span class="hidden sm:inline">Complimentary insured pan-India shipping above ₹25,000 · </span><span class="sm:hidden">Free insured delivery ₹25k+ · </span>Use code <strong class="text-gold-light font-semibold">MK10</strong> for 10% off
   </div>
 
   <!-- Sticky Luxury Navbar -->
-  <header id="site-header" class="sticky top-0 z-50 border-b border-white/5 bg-obsidian/70 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="/" aria-label="MK Horology Home" class="shrink-0">
+  <header id="site-header" class="sticky top-0 z-50 w-full border-b border-white/5 bg-obsidian/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="/" aria-label="MK Horology Home" class="shrink-0 min-w-0">
         ${renderLogo('md')}
       </a>
 
@@ -122,22 +136,22 @@ function renderLayout({ req, seo = {}, activeNav = '', content = '', pageScript 
         ${desktopNav}
       </nav>
 
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-0.5 sm:gap-2.5 shrink-0">
         <!-- Search Trigger -->
-        <button type="button" onclick="MK.openSearch()" class="p-2 text-pewter hover:text-gold-light transition-colors" aria-label="Search watches">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <button type="button" onclick="MK.openSearch()" class="p-1.5 sm:p-2 text-pewter hover:text-gold-light transition-colors" aria-label="Search watches">
+          <svg class="w-[19px] h-[19px] sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
 
-        <!-- Wishlist -->
-        <a href="/wishlist" class="relative p-2 text-pewter hover:text-gold-light transition-colors" aria-label="Wishlist">
+        <!-- Wishlist (desktop/tablet; also in mobile menu drawer) -->
+        <a href="/wishlist" class="hidden sm:inline-flex relative p-2 text-pewter hover:text-gold-light transition-colors" aria-label="Wishlist">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.35-9.5-8.5C.8 9.05 2.7 5.5 6.3 5.5c2 0 3.4 1.05 4.2 2.2.8-1.15 2.2-2.2 4.2-2.2 3.6 0 5.5 3.55 3.8 7-2 4.15-9.5 8.5-9.5 8.5z" stroke-linejoin="round"/></svg>
           <span id="nav-wishlist-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-gold text-[#0b0a08] text-[10px] font-bold flex items-center justify-center">0</span>
         </a>
 
         <!-- Cart Drawer Trigger -->
-        <button type="button" onclick="MK.openCartDrawer()" class="relative p-2 text-pewter hover:text-gold-light transition-colors" aria-label="Shopping Bag">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M6 7h12l1.2 13H4.8L6 7z" stroke-linejoin="round"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-          <span id="nav-cart-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-gold text-[#0b0a08] text-[10px] font-bold flex items-center justify-center">0</span>
+        <button type="button" onclick="MK.openCartDrawer()" class="relative p-1.5 sm:p-2 text-pewter hover:text-gold-light transition-colors" aria-label="Shopping Bag">
+          <svg class="w-[19px] h-[19px] sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M6 7h12l1.2 13H4.8L6 7z" stroke-linejoin="round"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span id="nav-cart-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-gold text-[#0b0a08] text-[9px] font-bold flex items-center justify-center">0</span>
         </button>
 
         <!-- Account / Admin -->
@@ -146,14 +160,14 @@ function renderLayout({ req, seo = {}, activeNav = '', content = '', pageScript 
             ? `<a href="/admin" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] px-3 py-1.5 border border-gold/40 text-gold-light hover:bg-gold/10 rounded-sm transition-colors">Admin</a>`
             : ''
         }
-        <a href="/account" class="p-2 text-pewter hover:text-gold-light transition-colors flex items-center gap-2" aria-label="My Account">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke-linecap="round"/></svg>
+        <a href="/account" class="p-1.5 sm:p-2 text-pewter hover:text-gold-light transition-colors flex items-center gap-2" aria-label="My Account">
+          <svg class="w-[19px] h-[19px] sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke-linecap="round"/></svg>
           ${user ? `<span class="hidden xl:inline text-xs text-gold-light tracking-wide max-w-[110px] truncate">${esc(user.name.split(' ')[0])}</span>` : ''}
         </a>
 
         <!-- Mobile Menu Button -->
-        <button type="button" onclick="MK.toggleMobileMenu()" class="lg:hidden p-2 text-pewter hover:text-gold-light" aria-label="Open menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+        <button type="button" onclick="MK.toggleMobileMenu()" class="lg:hidden p-1.5 sm:p-2 text-pewter hover:text-gold-light" aria-label="Open menu">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
         </button>
       </div>
     </div>
@@ -161,7 +175,7 @@ function renderLayout({ req, seo = {}, activeNav = '', content = '', pageScript 
 
   <!-- Mobile Navigation Drawer -->
   <div id="mobile-menu-backdrop" onclick="MK.toggleMobileMenu(false)" class="backdrop-fade fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
-  <aside id="mobile-menu" class="drawer-panel fixed top-0 right-0 z-[60] h-full w-80 max-w-[86vw] bg-[#0e0e12] border-l border-gold/20 p-6 flex flex-col">
+  <aside id="mobile-menu" class="drawer-panel fixed top-0 right-0 z-[60] h-[100dvh] w-[min(86vw,320px)] bg-[#0e0e12] border-l border-gold/20 p-6 flex flex-col overflow-y-auto">
     <div class="flex items-center justify-between mb-8">
       ${renderLogo('sm')}
       <button type="button" onclick="MK.toggleMobileMenu(false)" class="text-pewter hover:text-white p-1" aria-label="Close menu">✕</button>
@@ -180,15 +194,15 @@ function renderLayout({ req, seo = {}, activeNav = '', content = '', pageScript 
   </aside>
 
   <!-- Search Overlay -->
-  <div id="search-modal" class="backdrop-fade fixed inset-0 z-[70] bg-black/85 backdrop-blur-md flex items-start justify-center pt-24 px-4">
-    <div class="w-full max-w-2xl bg-[#111116] border border-gold/25 rounded-sm p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <span class="text-xs uppercase tracking-[0.22em] text-gold-light">Search the MK Vault</span>
+  <div id="search-modal" class="backdrop-fade fixed inset-0 z-[70] bg-black/85 backdrop-blur-md flex items-start justify-center pt-6 sm:pt-24 px-3 sm:px-4">
+    <div class="w-full max-w-2xl bg-[#111116] border border-gold/25 rounded-sm p-4 sm:p-6 shadow-2xl max-h-[90dvh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3.5 sm:mb-4">
+        <span class="text-xs uppercase tracking-[0.2em] text-gold-light">Search the MK Vault</span>
         <button type="button" onclick="MK.closeSearch()" class="text-pewter hover:text-white text-lg" aria-label="Close search">✕</button>
       </div>
-      <form onsubmit="MK.handleSearchSubmit(event)" class="relative">
-        <input id="global-search-input" type="search" placeholder="Search chronograph, diver, titanium, GMT, skeleton..." class="mk-input pr-28 text-base py-3.5" autocomplete="off">
-        <button type="submit" class="btn-gold !py-2.5 !px-5 absolute right-1.5 top-1/2 -translate-y-1/2">Search</button>
+      <form onsubmit="MK.handleSearchSubmit(event)" class="flex flex-col sm:flex-row gap-2 sm:relative sm:block">
+        <input id="global-search-input" type="search" placeholder="Search chronograph, diver, GMT..." class="mk-input sm:pr-28 text-base py-3 sm:py-3.5" autocomplete="off">
+        <button type="submit" class="btn-gold !py-2.5 !px-5 sm:absolute sm:right-1.5 sm:top-1/2 sm:-translate-y-1/2">Search</button>
       </form>
       <div id="search-live-results" class="mt-5 grid gap-3 max-h-[55vh] overflow-y-auto"></div>
       <div class="mt-4 pt-4 border-t border-white/5 flex flex-wrap gap-2 text-xs text-pewter">
@@ -204,33 +218,33 @@ function renderLayout({ req, seo = {}, activeNav = '', content = '', pageScript 
 
   <!-- Slide-over Shopping Bag Drawer -->
   <div id="cart-drawer-backdrop" onclick="MK.closeCartDrawer()" class="backdrop-fade fixed inset-0 z-[65] bg-black/75 backdrop-blur-sm"></div>
-  <aside id="cart-drawer" class="drawer-panel fixed top-0 right-0 z-[70] h-full w-full max-w-md bg-[#0e0e13] border-l border-gold/25 flex flex-col">
-    <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+  <aside id="cart-drawer" class="drawer-panel fixed top-0 right-0 z-[70] h-[100dvh] w-full max-w-md bg-[#0e0e13] border-l border-gold/25 flex flex-col">
+    <div class="px-4 sm:px-6 py-4 sm:py-5 border-b border-white/10 flex items-center justify-between">
       <div>
         <h2 class="font-display text-2xl text-ivory">Your Vault Bag</h2>
         <p id="drawer-bag-subtitle" class="text-xs text-pewter tracking-wide">0 timepieces selected</p>
       </div>
       <button type="button" onclick="MK.closeCartDrawer()" class="text-pewter hover:text-white text-xl p-1" aria-label="Close bag">✕</button>
     </div>
-    <div id="drawer-cart-items" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
-    <div class="px-6 py-5 border-t border-white/10 bg-[#0b0b0f] space-y-3">
+    <div id="drawer-cart-items" class="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 space-y-4"></div>
+    <div class="px-4 sm:px-6 py-4 sm:py-5 border-t border-white/10 bg-[#0b0b0f] space-y-3">
       <div class="flex items-center justify-between text-sm">
         <span class="text-pewter uppercase tracking-[0.14em] text-xs">Estimated Subtotal</span>
         <span id="drawer-cart-subtotal" class="font-mono-num text-lg text-gold-light">₹0</span>
       </div>
       <p class="text-[11px] text-muted">Insured pan-India shipping &amp; 18% GST calculated at checkout.</p>
-      <div class="grid grid-cols-2 gap-3 pt-1">
-        <a href="/cart" class="btn-outline-gold !py-3">View Bag</a>
-        <a href="/checkout" class="btn-gold !py-3">Checkout</a>
+      <div class="grid grid-cols-2 gap-2.5 sm:gap-3 pt-1">
+        <a href="/cart" class="btn-outline-gold !py-3 !px-3">View Bag</a>
+        <a href="/checkout" class="btn-gold !py-3 !px-3">Checkout</a>
       </div>
     </div>
   </aside>
 
   <!-- Quick View Modal -->
-  <div id="quickview-modal" class="backdrop-fade fixed inset-0 z-[75] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="w-full max-w-3xl bg-[#101015] border border-gold/25 rounded-sm overflow-hidden shadow-2xl relative">
-      <button type="button" onclick="MK.closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/70 border border-white/15 text-ivory hover:text-gold-light" aria-label="Close quick view">✕</button>
-      <div id="quickview-content" class="grid md:grid-cols-2"></div>
+  <div id="quickview-modal" class="backdrop-fade fixed inset-0 z-[75] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-3xl max-h-[90dvh] overflow-y-auto bg-[#101015] border border-gold/25 rounded-sm shadow-2xl relative">
+      <button type="button" onclick="MK.closeQuickView()" class="sticky sm:absolute top-3 right-3 float-right sm:float-none z-10 w-9 h-9 rounded-full bg-black/75 border border-white/15 text-ivory hover:text-gold-light mr-3 mt-3 sm:mr-0 sm:mt-0" aria-label="Close quick view">✕</button>
+      <div id="quickview-content" class="grid md:grid-cols-2 clear-both"></div>
     </div>
   </div>
 
@@ -240,9 +254,9 @@ function renderLayout({ req, seo = {}, activeNav = '', content = '', pageScript 
   </main>
 
   <!-- Grand Luxury Footer -->
-  <footer class="mt-24 border-t border-gold/15 bg-[#070709]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
+  <footer class="mt-16 sm:mt-24 border-t border-gold/15 bg-[#070709] w-full overflow-x-clip">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-9 sm:gap-12">
         <!-- Brand Column -->
         <div class="lg:col-span-4 space-y-5">
           ${renderLogo('md')}
@@ -310,33 +324,33 @@ function renderLayout({ req, seo = {}, activeNav = '', content = '', pageScript 
   </footer>
 
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-6 right-6 z-[95] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-[95] flex flex-col gap-2.5 sm:max-w-sm pointer-events-none"></div>
 
   <!-- GDPR Cookie Consent Banner -->
-  <div id="cookie-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-xl z-[90] bg-[#101015]/95 backdrop-blur-xl border border-gold/35 rounded-sm p-5 shadow-2xl">
+  <div id="cookie-banner" class="hidden fixed bottom-3 left-3 right-3 sm:bottom-5 sm:left-6 sm:right-auto sm:max-w-xl z-[90] bg-[#101015]/95 backdrop-blur-xl border border-gold/35 rounded-sm p-4 sm:p-5 shadow-2xl">
     <div class="flex items-start gap-3">
-      <div class="w-9 h-9 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0 text-gold-light">
+      <div class="hidden sm:flex w-9 h-9 rounded-full bg-gold/10 border border-gold/30 items-center justify-center shrink-0 text-gold-light">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-5-5 4 4 0 0 1-4-4z"/><circle cx="9" cy="11" r="1"/><circle cx="14" cy="15" r="1"/><circle cx="9" cy="16" r="1"/></svg>
       </div>
-      <div class="space-y-3 flex-1">
+      <div class="space-y-3 flex-1 min-w-0">
         <div>
-          <h3 class="font-display text-xl text-ivory leading-tight">Your Privacy &amp; Cookie Preferences</h3>
-          <p class="text-xs text-pewter leading-relaxed mt-1">
-            MK Horology uses essential cookies for secure authentication, shopping bag persistence, and GDPR compliance. Optional cookies help us refine recommendations and analytics. Read our <a href="/cookie-policy" class="text-gold-light underline">Cookie Policy</a> &amp; <a href="/gdpr" class="text-gold-light underline">GDPR Notice</a>.
+          <h3 class="font-display text-lg sm:text-xl text-ivory leading-tight">Your Privacy &amp; Cookie Preferences</h3>
+          <p class="text-[11px] sm:text-xs text-pewter leading-relaxed mt-1">
+            MK Horology uses essential cookies for secure login, shopping bag persistence, and DPDP/GDPR compliance. Read our <a href="/cookie-policy" class="text-gold-light underline">Cookie Policy</a> &amp; <a href="/gdpr" class="text-gold-light underline">Privacy Rights</a>.
           </p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="MK.saveCookieConsent({preferences:true,analytics:true,marketing:true})" class="btn-gold !py-2 !px-4 !text-[11px]">Accept All</button>
-          <button type="button" onclick="MK.saveCookieConsent({preferences:false,analytics:false,marketing:false})" class="btn-ghost !py-2 !px-4 !text-[11px]">Essential Only</button>
-          <button type="button" onclick="MK.openCookieModal()" class="btn-outline-gold !py-2 !px-4 !text-[11px]">Customize</button>
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+          <button type="button" onclick="MK.saveCookieConsent({preferences:true,analytics:true,marketing:true})" class="btn-gold !py-2 !px-3 !text-[10px] sm:!text-[11px] col-span-2 sm:col-span-1">Accept All</button>
+          <button type="button" onclick="MK.saveCookieConsent({preferences:false,analytics:false,marketing:false})" class="btn-ghost !py-2 !px-3 !text-[10px] sm:!text-[11px]">Essential Only</button>
+          <button type="button" onclick="MK.openCookieModal()" class="btn-outline-gold !py-2 !px-3 !text-[10px] sm:!text-[11px]">Customize</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Cookie Preferences Modal -->
-  <div id="cookie-modal" class="backdrop-fade fixed inset-0 z-[92] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="w-full max-w-lg bg-[#101016] border border-gold/30 rounded-sm p-6 shadow-2xl space-y-5">
+  <div id="cookie-modal" class="backdrop-fade fixed inset-0 z-[92] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-[#101016] border border-gold/30 rounded-sm p-5 sm:p-6 shadow-2xl space-y-5">
       <div class="flex items-start justify-between gap-4">
         <div>
           <h2 class="font-display text-2xl text-ivory">Cookie Preference Center</h2>
